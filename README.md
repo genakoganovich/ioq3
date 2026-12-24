@@ -156,6 +156,26 @@ Installation, for *nix
      By default it will be set to /opt/quake3/.
   2. `cmake --install build`.
 
+## Running the homing missile mod (Linux)
+
+The `homing_missile` branch requires the original Quake 3 game data. Build the
+project and launch the mod with:
+
+```sh
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build
+./run.sh
+```
+
+`run.sh` copies the built `ui.qvm`, `cgame.qvm`, and `qagame.qvm` from
+`build/Release/baseq3/vm` into the mod's `vm` directory, then starts ioquake3
+with `fs_game` set to `ioq3`. The data directory is
+`${XDG_DATA_HOME:-$HOME/.local/share}/Quake3/ioq3/vm`.
+
+In the in-game console, enter `/homing` to toggle homing missiles. To test them,
+add a bot with `/addbot sarge 3` and fire a rocket while the bot is visible and
+nearby. The missiles need a visible opponent to home in on.
+
 The following CMake variables may be set, using `-D` on the command line.
 
 ```

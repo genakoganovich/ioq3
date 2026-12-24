@@ -1,9 +1,12 @@
 #!/bin/bash
 
+SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+
 # Исходная папка с QVM после сборки
-SRC_DIR="$HOME/ioq3/build/Release/baseq3/vm"
+SRC_DIR="$SCRIPT_DIR/build/Release/baseq3/vm"
 # Папка, куда нужно скопировать QVM для запуска
-DST_DIR="$HOME/.local/share/Quake3/ioq3/vm"
+DATA_HOME="${XDG_DATA_HOME:-$HOME/.local/share}"
+DST_DIR="$DATA_HOME/Quake3/ioq3/vm"
 
 # Создаём папку назначения, если её нет
 mkdir -p "$DST_DIR"
@@ -12,5 +15,5 @@ mkdir -p "$DST_DIR"
 cp -f "$SRC_DIR"/{ui,qagame,cgame}.qvm "$DST_DIR"/
 
 # Запуск ioquake3
-cd "$HOME/ioq3/build/Release" || exit 1
+cd "$SCRIPT_DIR/build/Release" || exit 1
 ./ioquake3 +set fs_game ioq3 +map q3dm17
