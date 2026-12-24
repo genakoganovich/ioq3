@@ -47,6 +47,11 @@ The original id software readme that accompanied the Q3 source release has been
 renamed to id-readme.txt so as to prevent confusion. Please refer to the
 website for updated status.
 
+## Mod verification change
+
+In this mod, the plasma projectile velocity is 10 times lower than normal.
+This change was made to verify that the mod is working.
+
 ## Just want to play ioquake3?
 Check out our Player's Guide here:
 https://ioquake3.org/help/players-guide/
